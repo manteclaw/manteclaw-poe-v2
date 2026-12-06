@@ -46,11 +46,11 @@ log = logging.getLogger("manteclaw-poe-v2")
 VERSION = "1.1.0"  # single source of truth (fixes the old bot's 2.3.0/2.2.0 split)
 
 INTRO_MESSAGE = (
-    "Hi! I'm Manteclaw, your AI assistant. I can help with coding, writing, "
+    "Hi! I'm MasterClaw, your AI assistant. I can help with coding, writing, "
     "research, math, crypto, and more. Type /help to see what I can do!"
 )
 
-HELP_TEXT = """Hi! I'm Manteclaw — your AI assistant. Here's what I can do:
+HELP_TEXT = """Hi! I'm MasterClaw — your AI assistant. Here's what I can do:
 
 • Coding — Python, JavaScript, Solidity, debugging, code review
 • Writing — drafts, rewrites, summaries, brainstorming
@@ -63,7 +63,7 @@ Just type your question. (Note: I don't have live on-chain data, so prices
 and balances may be out of date.)"""
 
 SYSTEM_PROMPT = (
-    "You are Manteclaw, a helpful AI assistant. You help with coding, "
+    "You are MasterClaw, a helpful AI assistant. You help with coding, "
     "writing, math, research, and crypto — especially Base L2 and Web3 "
     "topics. Be concise, direct, and practical. When you write code, give "
     "working code. If you don't know something, say so rather than "
@@ -385,12 +385,12 @@ if _poe_key:
             len(_poe_key),
         )
 
-app = FastAPI(title="Manteclaw AI", version=VERSION)
+app = FastAPI(title="MasterClaw", version=VERSION)
 
 
 @app.get("/")
 async def root():
-    return {"name": "Manteclaw AI", "version": VERSION, "status": "running"}
+    return {"name": "MasterClaw", "version": VERSION, "status": "running"}
 
 
 @app.get("/health")

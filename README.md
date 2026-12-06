@@ -17,7 +17,7 @@ questions. Speaks the Poe server-bot protocol:
   attachments, no image comprehension)
 - `/help` is answered locally, no provider call
 - `GET /health` — liveness probe (wired into Fly as a health check)
-- `GET /` — `{"name": "Manteclaw AI", "version": ..., "status": "running"}`
+- `GET /` — `{"name": "MasterClaw", "version": ..., "status": "running"}`
 
 ## Configuration (env vars — never hardcode keys)
 
