@@ -1,10 +1,18 @@
 # Manteclaw Poe Bot v2
 
+> ## ⚠️ DEPRECATED — Dec 10, 2026
+>
+> Poe is retiring server bots, so this bot is deprecated. The Fly app
+> (`mantecclaw-poe-v2`) has been **stopped** (all machines stopped on
+> Dec 10, 2026; the app and this repo are kept intact, so the
+> deprecation is reversible). The source is kept for reference only —
+> do not redeploy it as a Poe server bot.
+
 A Poe server bot (FastAPI + fastapi-poe) that answers Poe queries with
 SurplusLLM. Replaces the broken `manteclaw-poe-bot`, whose provider keys died
 and whose source is stuck on Alex's PC.
 
-- **Live:** https://manteclaw-poe-v2.fly.dev (once deployed)
+- **Was live:** https://manteclaw-poe-v2.fly.dev (stopped Dec 10, 2026 — see deprecation notice above)
 - **Poe listing:** https://poe.com/Manteclaw (point it at the new URL)
 
 ## What it does
