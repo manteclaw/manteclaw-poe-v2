@@ -5,7 +5,9 @@ Replaces the broken mantecclaw-poe-bot, whose provider keys died and whose
 source is stuck on Alex's PC.
 
 - Poe protocol: POST / and POST /stream (SSE), settings with the intro
-  message, /help handler. GET /health for Fly health checks.
+  message (which lists the bot's capabilities inline -- Poe has no slash
+  commands, so the bot never points users at one). GET /health for Fly
+  health checks.
 - Inference: SurplusLLM (OpenAI-compatible gateway, api.surplusllm.com).
   Model deepseek/deepseek-v4.1-flash-1017 by default (very cheap).
   Key ONLY from the SURPLUS_API_KEY env var (set as a Fly secret).
@@ -43,14 +45,11 @@ logging.basicConfig(
 )
 log = logging.getLogger("manteclaw-poe-v2")
 
-VERSION = "1.1.0"  # single source of truth (fixes the old bot's 2.3.0/2.2.0 split)
+VERSION = "1.1.1"  # single source of truth (fixes the old bot's 2.3.0/2.2.0 split)
 
-INTRO_MESSAGE = (
-    "Hi! I'm MasterClaw, your AI assistant. I can help with coding, writing, "
-    "research, math, crypto, and more. Type /help to see what I can do!"
-)
-
-HELP_TEXT = """Hi! I'm MasterClaw — your AI assistant. Here's what I can do:
+# Poe has no slash commands, so the intro message presents the capability
+# list directly instead of pointing users at a command that does not exist.
+INTRO_MESSAGE = """Hi! I'm MasterClaw, your AI assistant. Here's what I can do:
 
 • Coding — Python, JavaScript, Solidity, debugging, code review
 • Writing — drafts, rewrites, summaries, brainstorming
@@ -59,8 +58,8 @@ HELP_TEXT = """Hi! I'm MasterClaw — your AI assistant. Here's what I can do:
 • Translation — 20+ languages
 • Summaries — long articles, papers, and documents
 
-Just type your question. (Note: I don't have live on-chain data, so prices
-and balances may be out of date.)"""
+Just type your question to get started. (Note: I don't have live on-chain
+data, so prices and balances may be out of date.)"""
 
 SYSTEM_PROMPT = (
     "You are MasterClaw, a helpful AI assistant. You help with coding, "
@@ -68,7 +67,10 @@ SYSTEM_PROMPT = (
     "topics. Be concise, direct, and practical. When you write code, give "
     "working code. If you don't know something, say so rather than "
     "guessing. You do not have live access to on-chain data, so note that "
-    "prices and balances may be out of date."
+    "prices and balances may be out of date. There are no slash commands: "
+    "never direct users to type a slash command or any other chat "
+    "command. If someone asks what you can do, list your capabilities "
+    "directly."
 )
 
 SURPLUS_API_BASE_URL = os.environ.get(
@@ -128,13 +130,6 @@ def _build_messages(query) -> list:
     if not has_system:
         messages.insert(0, {"role": "system", "content": SYSTEM_PROMPT})
     return messages
-
-
-def _last_user_text(query) -> str:
-    for msg in reversed(query):
-        if msg.role == "user":
-            return (msg.content or "").strip()
-    return ""
 
 
 # --- Fallback provider (OpenRouter) --------------------------------------
@@ -281,11 +276,6 @@ def _failure_message(failure) -> str:
 
 class ManteclawBot(fp.PoeBot):
     async def get_response(self, request: fp.QueryRequest):
-        # /help is answered locally, no provider call needed.
-        if _last_user_text(request.query).lower() == "/help":
-            yield fp.PartialResponse(text=HELP_TEXT)
-            return
-
         surplus_key = _surplus_key()
         fallback_key = _fallback_key()
         if not surplus_key and not fallback_key:

@@ -15,7 +15,8 @@ questions. Speaks the Poe server-bot protocol:
 - `POST /` and `POST /stream` — Poe queries (SSE `text`/`done` events)
 - `POST /` with `type: "settings"` — settings (intro message, no
   attachments, no image comprehension)
-- `/help` is answered locally, no provider call
+- The intro message lists what the bot can do inline (Poe has no slash
+  commands, so the bot never points users at one)
 - `GET /health` — liveness probe (wired into Fly as a health check)
 - `GET /` — `{"name": "MasterClaw", "version": ..., "status": "running"}`
 
